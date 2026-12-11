@@ -22,3 +22,11 @@ The row carries the provider's button and its caption (`linked` / `not linked`);
 is a fragment (`/fragments/p/<provider>/menu/<ws>/<project>`) fetched when the menu opens, so a page
 of fifty rows with seven providers carries 350 buttons and not 350 menus. On a dashboard older than
 that form (no `row-menu-body` capability) the whole menu is drawn inline, as before.
+
+## Languages
+
+The strings this package draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`. A plugin that registers through this package gets them on a dashboard that speaks more than English; an older one shows the English text.
+
+After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.
+
+The owner's words: `label:` in a member plugin's settings names its menu button instead of the provider's, one string or one per language (`label: { en: Acme Cloud, ar: … }`), falling back to the provider's name; `ownerLabel()` in `src/i18n.ts`, read on an older dashboard as its English.
