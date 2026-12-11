@@ -13,6 +13,7 @@ import type { ActionContext, FolderSetupContext, Form, Html, PluginApi, RowConte
 
 import type { EnvInfo, HostingLink, HostingProvider } from './provider';
 import { findCli } from './cli';
+import { addCatalogs, ownerLabel } from './i18n';
 
 export * from './provider';
 export * from './cli';
@@ -41,6 +42,7 @@ export function providerIcon(p: Pick<HostingProvider, 'id' | 'icon'>): string {
 }
 
 export function registerHosting(api: PluginApi, p: HostingProvider): void {
+  addCatalogs(api);
   const { esc, workspaceDir, listProjects, isValidWorkspace, screenAction, iconHtml, NAME_RE, ROOT, run, startInScreen, screenStartedHtml, cliError, commandBlock } = api.lib;
   const post = (name: string) => `/actions/p/${api.name}/${name}`;
   const fragment = (rest: string) => `/fragments/p/${api.name}/${rest}`;
@@ -138,13 +140,13 @@ export function registerHosting(api: PluginApi, p: HostingProvider): void {
   /** The button that opens the menu, in the linked or the unlinked state, with this provider's own icon. */
   const icon = iconHtml(providerIcon(p), 0.7);
   const menuButton = (u: HostingLink | null): Html => (u
-    ? `<button class="uk-button uk-button-default uk-button-small" type="button" title="${esc(p.label)}">${icon} ${esc(p.label)} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>`
-    : `<button class="uk-button uk-button-default uk-button-small hosting-unlinked" type="button" title="Not linked to ${esc(p.title)}">${icon} ${esc(p.label)} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>`);
+    ? `<button class="uk-button uk-button-default uk-button-small" type="button" title="${esc(ownerLabel(api, p.label))}">${icon} ${esc(ownerLabel(api, p.label))} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>`
+    : `<button class="uk-button uk-button-default uk-button-small hosting-unlinked" type="button" title="Not linked to ${esc(p.title)}">${icon} ${esc(ownerLabel(api, p.label))} <span uk-icon="icon: chevron-down; ratio: .6"></span></button>`);
 
   // The rc1 types say a row menu answers HTML; the dashboard since 1.0.0-rc2 (and the rc2 types) also
   // take `{ html, body, caption, classes }`. The cast lets this base compile against either.
   type RowMenuFn = (ctx: RowContext) => Html | { html: Html; body: string; caption?: string; classes?: string } | null;
-  (api.addRowMenu as (slot: string, spec: { label: string; row?: 0 | 1 }, fn: RowMenuFn) => void)(p.id, { label: p.label, row: 0 }, ({ key, project, dir, allowed, vals }: RowContext) => {
+  (api.addRowMenu as (slot: string, spec: { label: string; row?: 0 | 1 }, fn: RowMenuFn) => void)(p.id, { label: ownerLabel(api, p.label), row: 0 }, ({ key, project, dir, allowed, vals }: RowContext) => {
     if (!can(allowed, dir)) return null;
     const u = linkOf(dir, project);
     const caption = !u ? 'not linked' : 'linked';
