@@ -1,5 +1,9 @@
 # @webship.co/workspace-hosting
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-hosting) · [GitHub](https://github.com/webship/workspace-hosting) · [Issues](https://github.com/webship/workspace-hosting/issues) · [Releases](https://github.com/webship/workspace-hosting/releases) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 The hosting family's shared base for [Webship Workspace](https://github.com/webship/workspace)
 plugins. A hosting plugin (`@webship.co/workspace-upsun`, `-cpanel`, `-digitalocean`, `-aws`, `-azure`,
 `-acquia`, `-godaddy`) is one call plus its provider:
@@ -22,6 +26,14 @@ The row carries the provider's button and its caption (`linked` / `not linked`);
 is a fragment (`/fragments/p/<provider>/menu/<ws>/<project>`) fetched when the menu opens, so a page
 of fifty rows with seven providers carries 350 buttons and not 350 menus. On a dashboard older than
 that form (no `row-menu-body` capability) the whole menu is drawn inline, as before.
+
+## Install
+
+```bash
+npm install @webship.co/workspace-hosting
+```
+
+In a member plugin of the family, as a dependency. A workspace gets it with that plugin: `bash core/scripts/plugins.sh --require <plugin> --with-needs`.
 
 ## Languages
 
